@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fort Clone - Third Person</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" aria-label="Third person 3D game canvas"></canvas>
+
+      <div id="hud" aria-live="polite">
+        <span id="statePill">Loading</span>
+        <span id="lockPill">Paused</span>
+      </div>
+
+      <div id="reticle" aria-hidden="true"></div>
+
+      <section id="startOverlay" class="overlay" aria-labelledby="gameTitle">
+        <div class="launch-panel">
+          <h1 id="gameTitle">Fort Clone</h1>
+          <button id="startButton" type="button" disabled>Loading 0%</button>
+          <p id="loadText">Preparing model</p>
+        </div>
+      </section>
+
+      <section id="errorPanel" class="error-panel" hidden>
+        <strong>Could not load the game.</strong>
+        <span id="errorText"></span>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
